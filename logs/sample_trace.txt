@@ -1,0 +1,28 @@
+======================================================================
+ DISTRIBUTED FILE SYSTEM (NFS / HDFS PROTOCOL) SIMULATOR
+ INT1405 - Lecture 12 (Slides 38 & 39) Multi-Process Lab Demo
+======================================================================
+[SERVER] Distributed File System Server listening on 127.0.0.1:8888
+[SYSTEM] Spawned 1 Server (PID=22880) + 3 Clients (CLIENT_1 PID=36496, CLIENT_2 PID=17960, CLIENT_3 PID=3204).
+
+--- [DEMO EXECUTION TRACE] ---
+[CLIENT_1] LOOKUP path='/docs/file.txt' -> Obtained FileHandle 0x8F92A1.
+[CLIENT_1] OPEN -> Fetched Attributes (mtime=17000000). Cached locally.
+[CLIENT_2] WRITE FileHandle 0x8F92A1 -> Modified server file (mtime=17000050).
+[CLIENT_1] READ -> TTL expired. Re-validated mtime (17000050 != 17000000). Local cache invalidated!
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 104 to DataNode_3 (2x restored).
+[CLIENT_3] READ FileHandle 0x8F92A1 -> Verified data (51 bytes): 'Updated content by CLIENT_2 in distributed storage.'
+--- [END TRACE] ---
+
+======================================================================
+ HDFS 2X CHUNK REPLICATION ON DISK VERIFICATION:
+======================================================================
+ Chunk Locations Map: {'104': ['DataNode_1', 'DataNode_3']}
+ * DataNode_1 [ONLINE]: storage/datanode_1/
+    └── chunk_104.dat (51 bytes) -> 'Updated content by CLIENT_2 in distribut...'
+ * DataNode_2 [OFFLINE (FAILED)]: storage/datanode_2/
+    └── chunk_104.dat (51 bytes) -> 'Updated content by CLIENT_2 in distribut...'
+ * DataNode_3 [ONLINE]: storage/datanode_3/
+    └── chunk_104.dat (51 bytes) -> 'Updated content by CLIENT_2 in distribut...'
+
+All requirements satisfied successfully!

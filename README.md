@@ -170,6 +170,9 @@ Xem chi tiết kiến trúc TCP JSON-RPC, mô hình File Handle `(volume_id, ino
 #### 6.2. Kết quả kiểm thử tự động (`python test_system.py` — 7/7 OK)
 ![Unit Tests](screenshots/02_unit_tests.png)
 
+#### 6.3. Chạy thủ công trên nhiều cửa sổ Terminal (`server.py`, `CLIENT_1` interactive, `CLIENT_2` write RPC)
+![Multi Terminal](screenshots/03_multi_terminal.png)
+
 ---
 
 ### 7. Tài liệu tham khảo

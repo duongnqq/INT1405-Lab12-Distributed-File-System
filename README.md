@@ -162,18 +162,13 @@ Xem chi tiết kiến trúc TCP JSON-RPC, mô hình File Handle `(volume_id, ino
 
 ### 6. Ảnh chụp màn hình minh chứng (Screenshots)
 
-Đề bài không yêu cầu dashboard nên chỉ cần ảnh chụp màn hình **terminal**. Sau khi chụp và lưu ảnh vào thư mục [`screenshots/`](screenshots/README.md), bỏ comment các dòng bên dưới rồi commit & push:
+Đề bài không yêu cầu dashboard nên minh chứng bằng ảnh chụp màn hình **terminal** sau khi chạy thực tế.
 
-<!--
 #### 6.1. Kịch bản Demo đa tiến trình khớp Slide 39 (`python run_demo.py`)
 ![Demo Trace](screenshots/01_demo_trace.png)
 
 #### 6.2. Kết quả kiểm thử tự động (`python test_system.py` — 7/7 OK)
 ![Unit Tests](screenshots/02_unit_tests.png)
-
-#### 6.3. Chạy thủ công trên nhiều cửa sổ Terminal (tùy chọn)
-![Multi Terminal](screenshots/03_multi_terminal.png)
--->
 
 ---
 
